@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gramática 11-15 · Gota Educativa</title>
+  <style>
+    :root{
+      --paper:#ffffff;
+      --ink:#111827;
+      --muted:#6b7280;
+      --line:#d6d9df;
+      --line2:#b7bcc7;
+      --accent:#86efac;
+      --accent2:#4ade80;
+      --accent3:#dcfce7;
+      --good:#16a34a;
+      --bad:#dc2626;
+      --c-verbo:#2563eb;
+      --c-propio:#b91c1c;
+      --c-comun:#22c55e;
+      --c-adjetivo:#f97316;
+      --c-per:#7c3aed;
+      --shadow:0 14px 35px rgba(0,0,0,.10);
+      --r:14px;
+      --r2:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;padding:18px;background:#f0fdf4;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    .page{max-width:980px;margin:0 auto;background:var(--paper);border:2px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow);overflow:hidden}
+    .topbar{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:end;border-bottom:2px solid var(--line);background:#fff}
+    .field{display:flex;gap:10px;align-items:center;font-size:14px}
+    .field b{white-space:nowrap}
+    .lineInput{border:none;border-bottom:2px solid var(--line2);padding:6px 6px 4px;width:100%;background:transparent;outline:none;font-size:14px}
+    .titleband{background:var(--accent);padding:18px 16px;border-bottom:2px solid var(--line);position:relative}
+    .title{margin:0;text-align:center;font-size:44px;letter-spacing:2px;font-weight:900;color:#14532d;text-transform:uppercase}
+    .brand{position:absolute;right:14px;top:14px;font-weight:1000;font-size:12px;line-height:1.05;text-align:right;letter-spacing:.6px;color:#14532d}
+    .selectorWrap{position:absolute;left:14px;top:14px;display:flex;gap:8px;align-items:center}
+    .selectorWrap label{font-size:12px;font-weight:900;color:#14532d}
+    select,input[type="text"]{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 10px;font-size:14px;outline:none;background:#fff}
+    .content{padding:18px 16px 8px}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 0 10px}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    button{border:none;border-radius:12px;padding:10px 14px;font-weight:900;cursor:pointer}
+    .btnPrimary{background:#166534;color:#fff}
+    .btnGhost{background:#ecfdf5;color:#14532d;border:2px solid #86efac}
+    .btnWarn{background:var(--accent2);color:#052e16;border:2px solid rgba(0,0,0,.12)}
+    .score{border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:900;background:#fff;min-width:240px}
+    .markGood{outline:3px solid rgba(22,163,74,.25);border-color:rgba(22,163,74,.45)!important}
+    .markBad{outline:3px solid rgba(220,38,38,.18);border-color:rgba(220,38,38,.55)!important}
+    .section{border:2px solid var(--line);border-radius:var(--r);padding:14px;margin:16px 0}
+    .sectionTitle{font-weight:900;margin:0 0 10px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--accent3);font-size:16px;color:#14532d}
+    .mini{font-size:12px;color:var(--muted);margin-top:8px}
+    .palette{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff}
+    .palBtn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 10px;font-weight:900;cursor:pointer;user-select:none}
+    .palBtn.active{outline:3px solid rgba(20,83,45,.18);border-color:#166534}
+    .dot{width:14px;height:14px;border-radius:999px;border:2px solid rgba(0,0,0,.15);background:#ddd}
+    .wordsBox{border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .w{border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:1000;letter-spacing:.4px;background:#fff;cursor:pointer;user-select:none}
+    .w small{font-weight:900;margin-left:8px;color:rgba(0,0,0,.55)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+    .box{border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+    .tag{display:inline-block;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--accent);font-weight:900;font-size:12px;margin-bottom:10px;color:#14532d}
+    .row{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+    .inline2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .inline3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .sentence{font-weight:1000;text-align:center;font-size:18px;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff}
+    .footer{padding:18px 16px;border-top:2px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;gap:10px;flex-wrap:wrap}
+    .verbFormsGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .socials{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .socialBtn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:800;color:#fff}
+    .yt{background:#FF0000}
+    .ig{background:#E1306C}
+    .syllCardWord{font-weight:900;color:#14532d;margin-bottom:8px;text-align:center}
+    @media print{
+      body{background:#fff;padding:0}
+      .controls,.selectorWrap,.socials,#msg{display:none!important}
+      .page{box-shadow:none;border:none;max-width:none}
+      a{color:#000;text-decoration:none}
+    }
+    @media (max-width:860px){.title{font-size:34px}.grid2,.verbFormsGrid{grid-template-columns:1fr}.score{width:100%}}
+  </style>
+
+<script>
+window.unlockNow = function(){
+  var input = document.getElementById('pwInput');
+  var error = document.getElementById('pwError');
+  var gate = document.getElementById('pwGate');
+  if(!input || !gate) return false;
+  if(input.value === 'GOTAEDUGRAMA3'){
+    gate.style.display = 'none';
+    return false;
+  }
+  if(error) error.textContent = 'Contraseña incorrecta';
+  input.value = '';
+  input.focus();
+  return false;
+};
+window.addEventListener('DOMContentLoaded', function(){
+  var input = document.getElementById('pwInput');
+  if(input){ input.focus(); }
+});
+</script>
+<style>
+#pwGate{
+  position:fixed;
+  inset:0;
+  background:rgba(236,253,245,.98);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999999;
+}
+#pwCard{
+  width:min(92vw,430px);
+  background:#fff;
+  border:2px solid #86efac;
+  border-radius:16px;
+  box-shadow:0 14px 35px rgba(0,0,0,.10);
+  padding:28px;
+  text-align:center;
+}
+#pwCard h2{margin:0 0 10px;color:#166534}
+#pwCard p{margin:0 0 12px;color:#374151}
+#pwInput{
+  width:100%;
+  padding:12px 14px;
+  border:2px solid #d1d5db;
+  border-radius:10px;
+  font-size:16px;
+  margin-bottom:12px;
+  background:#fff;
+}
+#pwSubmit{
+  width:100%;
+  padding:12px 14px;
+  border:none;
+  border-radius:10px;
+  background:#166534;
+  color:#fff;
+  font-weight:800;
+  cursor:pointer;
+}
+#pwError{
+  min-height:18px;
+  margin-top:8px;
+  color:#dc2626;
+  font-size:14px;
+}
+</style>
+
+</head>
+<body>
+
+<div id="pwGate">
+  <div id="pwCard">
+    <h2>Acceso restringido</h2>
+    <p>Introduce la contraseña para comenzar</p>
+    <form onsubmit="return window.unlockNow();">
+      <input id="pwInput" type="password" placeholder="Contraseña" autocomplete="off" />
+      <button id="pwSubmit" type="submit">Aceptar</button>
+    </form>
+    <div id="pwError"></div>
+  </div>
+</div>
+
+  <div class="page">
+    <div class="topbar">
+      <div class="field"><b>Nombre:</b> <input class="lineInput" id="studentName" type="text"></div>
+      <div class="field"><b>Fecha:</b> <input class="lineInput" id="studentDate" type="text"></div>
+      <div class="field"><b>Nº de lista</b> <input class="lineInput" id="studentList" type="text"></div>
+    </div>
+
+    <div class="titleband">
+      <div class="selectorWrap">
+        <label for="pageSelector">Ficha</label>
+        <select id="pageSelector" style="width:auto; min-width:160px; font-weight:900">
+          <option value="11">Gramática 11</option>
+          <option value="12">Gramática 12</option>
+          <option value="13">Gramática 13</option>
+          <option value="14">Gramática 14</option>
+          <option value="15">Gramática 15</option>
+        </select>
+      </div>
+      <div class="brand">GOTA<br>EDUCATIVA</div>
+      <h1 class="title" id="pageTitle">GRAMÁTICA 11</h1>
+    </div>
+
+    <div class="content">
+      <div class="controls">
+        <div class="btns">
+          <button class="btnPrimary" id="btnCheck">Comprobar</button>
+          <button class="btnWarn" id="btnShow">Ver soluciones</button>
+          <button class="btnGhost" id="btnReset">Reiniciar</button>
+          <button class="btnGhost" id="btnPdf">Descargar PDF</button>
+        </div>
+        <div class="score" id="scoreBox">Puntuación: —</div>
+      </div>
+
+      <section class="section">
+        <div class="sectionTitle">1- Clasifica cada palabra</div>
+        <div class="palette" id="palette">
+          <div class="palBtn" data-cat="verbo"><span class="dot" style="background:var(--c-verbo)"></span> Verbo</div>
+          <div class="palBtn" data-cat="sust_propio"><span class="dot" style="background:var(--c-propio)"></span> Sustantivo propio</div>
+          <div class="palBtn" data-cat="sust_comun"><span class="dot" style="background:var(--c-comun)"></span> Sustantivo común</div>
+          <div class="palBtn" data-cat="adjetivo"><span class="dot" style="background:var(--c-adjetivo)"></span> Adjetivo</div>
+          <div class="palBtn" data-cat="pron_personal"><span class="dot" style="background:var(--c-per)"></span> Pronombre</div>
+        </div>
+        <div class="wordsBox" id="wordsBox" style="margin-top:10px"></div>
+        <div class="mini">Elige una categoría y luego toca la palabra.</div>
+      </section>
+
+      <section class="section">
+        <div class="sectionTitle">1B- Tiempo verbal y formas no personales</div>
+        <div class="grid2">
+          <div class="box">
+            <div class="tag">VERBO</div>
+            <div class="sentence" id="mainVerbText"></div>
+            <div class="row" style="margin-top:12px">
+              <select id="verbTime">
+                <option value="">Tiempo verbal...</option>
+                <option value="presente">Presente</option>
+                <option value="pasado">Pasado</option>
+                <option value="futuro">Futuro</option>
+              </select>
+            </div>
+          </div>
+          <div class="box">
+            <div class="tag">FORMAS NO PERSONALES</div>
+            <div class="verbFormsGrid">
+              <div>
+                <div class="mini"><b>Forma 1</b></div>
+                <div class="sentence" id="vf1"></div>
+                <select id="vfsel1">
+                  <option value="">Selecciona...</option>
+                  <option value="infinitivo">Infinitivo</option>
+                  <option value="gerundio">Gerundio</option>
+                  <option value="participio">Participio</option>
+                </select>
+              </div>
+              <div>
+                <div class="mini"><b>Forma 2</b></div>
+                <div class="sentence" id="vf2"></div>
+                <select id="vfsel2">
+                  <option value="">Selecciona...</option>
+                  <option value="infinitivo">Infinitivo</option>
+                  <option value="gerundio">Gerundio</option>
+                  <option value="participio">Participio</option>
+                </select>
+              </div>
+              <div>
+                <div class="mini"><b>Forma 3</b></div>
+                <div class="sentence" id="vf3"></div>
+                <select id="vfsel3">
+                  <option value="">Selecciona...</option>
+                  <option value="infinitivo">Infinitivo</option>
+                  <option value="gerundio">Gerundio</option>
+                  <option value="participio">Participio</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionTitle">2- Separa en sílabas e indica si son agudas, llanas o esdrújulas</div>
+        <div class="grid2">
+          <div class="box">
+            <div class="tag">PRACTICAMOS</div>
+            <div class="row" id="practiceWords"></div>
+          </div>
+          <div class="box">
+            <div class="tag">SÍLABAS</div>
+            <div class="row" id="syllablesBox"></div>
+          </div>
+          <div class="box">
+            <div class="tag">ACENTUACIÓN</div>
+            <div class="row" id="accentBox"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionTitle">3- Analizamos la siguiente oración (selecciona SUJETO, VERBO y PREDICADO)</div>
+        <div class="sentence" id="sentenceText"></div>
+        <div class="mini" style="margin-top:10px">Elige una categoría y después toca cada palabra.</div>
+        <div class="palette" id="ex3Palette" style="margin-top:10px">
+          <div class="palBtn active" data-ex3="sujeto"><span class="dot" style="background:#60a5fa"></span> Sujeto</div>
+          <div class="palBtn" data-ex3="verbo"><span class="dot" style="background:#f59e0b"></span> Verbo</div>
+          <div class="palBtn" data-ex3="predicado"><span class="dot" style="background:#34d399"></span> Predicado</div>
+        </div>
+        <div class="wordsBox" id="ex3Box" style="margin-top:10px"></div>
+      </section>
+    </div>
+
+    <div class="footer">
+      <div>GOTA EDUCATIVA · Ficha digital</div>
+      <div id="msg"></div>
+      <div class="socials">
+        <a class="socialBtn yt" href="https://www.youtube.com/@gotaeducativa" target="_blank" rel="noopener noreferrer">▶️ YouTube @GotaEducativa</a>
+        <a class="socialBtn ig" href="https://www.instagram.com/gotaeducativa" target="_blank" rel="noopener noreferrer">📸 Instagram @GotaEducativa</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+const $ = id => document.getElementById(id);
+function strip(s){
+  try{return (s==null?'':String(s)).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  catch(e){return (s==null?'':String(s)).trim().toLowerCase();}
+}
+function setMark(el, ok){
+  if(!el) return;
+  el.classList.remove('markGood','markBad');
+  if(ok===null) return;
+  el.classList.add(ok?'markGood':'markBad');
+}
+const CAT_COLOR = {
+  verbo:'var(--c-verbo)', sust_propio:'var(--c-propio)', sust_comun:'var(--c-comun)', adjetivo:'var(--c-adjetivo)', pron_personal:'var(--c-per)'
+};
+const CAT_LABEL = {
+  verbo:'VERBO', sust_propio:'SUST. PROPIO', sust_comun:'SUST. COMÚN', adjetivo:'ADJETIVO', pron_personal:'PRONOMBRE'
+};
+const EX3_COLOR = { sujeto:'#60a5fa', verbo:'#f59e0b', predicado:'#34d399' };
+
+const PAGES = {
+  11: {
+    title:'GRAMÁTICA 11',
+    words:[
+      { id:'w_oceano', text:'OCÉANO' }, { id:'w_pelirroja', text:'PELIRROJA' }, { id:'w_ariel', text:'ARIEL' }, { id:'w_buceaba', text:'BUCEABA' }, { id:'w_tu', text:'TÚ' }
+    ],
+    key:{
+      ex1Cats:{ w_oceano:'sust_comun', w_pelirroja:'adjetivo', w_ariel:'sust_propio', w_buceaba:'verbo', w_tu:'pron_personal' },
+      verbId:'w_buceaba',
+      verbTime:'pasado',
+      verbForms:[['BUCEANDO','gerundio'],['BUCEAR','infinitivo'],['BUCEADO','participio']],
+      syl:[
+        { word:'OCÉANO', count:4, parts:['O','CÉ','A','NO'], accent:'esdrújula' },
+        { word:'PELIRROJA', count:4, parts:['PE','LI','RRO','JA'], accent:'llana' },
+        { word:'BUCEABA', count:4, parts:['BU','CE','A','BA'], accent:'llana' },
+        { word:'TÚ', count:1, parts:['TÚ'], accent:'aguda' }
+      ],
+      sentence:'LA SIRENA ARIEL BUCEABA PROFUNDAMENTE POR EL OCÉANO',
+      ex3Tokens:['LA','SIRENA','ARIEL','BUCEABA','PROFUNDAMENTE','POR','EL','OCÉANO'],
+      ex3Words:{ ex3_1:'sujeto', ex3_2:'sujeto', ex3_3:'sujeto', ex3_4:'predicado', ex3_5:'predicado', ex3_6:'predicado', ex3_7:'predicado', ex3_8:'predicado' },
+      ex3VerbId:'ex3_4'
+    }
+  },
+  12: {
+    title:'GRAMÁTICA 12',
+    words:[
+      { id:'w_pocoyo', text:'POCOYÓ' }, { id:'w_simpatico', text:'SIMPÁTICO' }, { id:'w_elefante', text:'ELEFANTE' }, { id:'w_juega', text:'JUEGA' }, { id:'w_yo', text:'YO' }
+    ],
+    key:{
+      ex1Cats:{ w_pocoyo:'sust_propio', w_simpatico:'adjetivo', w_elefante:'sust_comun', w_juega:'verbo', w_yo:'pron_personal' },
+      verbId:'w_juega',
+      verbTime:'presente',
+      verbForms:[['JUGADO','participio'],['JUGAR','infinitivo'],['JUGANDO','gerundio']],
+      syl:[
+        { word:'SIMPÁTICO', count:4, parts:['SIM','PÁ','TI','CO'], accent:'esdrújula' },
+        { word:'ELEFANTE', count:4, parts:['E','LE','FAN','TE'], accent:'llana' },
+        { word:'POCOYÓ', count:3, parts:['PO','CO','YÓ'], accent:'aguda' },
+        { word:'JUEGA', count:2, parts:['JUE','GA'], accent:'llana' }
+      ],
+      sentence:'POCOYÓ TIENE UN SIMPÁTICO ELEFANTE DE AMIGO',
+      ex3Tokens:['POCOYÓ','TIENE','UN','SIMPÁTICO','ELEFANTE','DE','AMIGO'],
+      ex3Words:{ ex3_1:'sujeto', ex3_2:'predicado', ex3_3:'predicado', ex3_4:'predicado', ex3_5:'predicado', ex3_6:'predicado', ex3_7:'predicado' },
+      ex3VerbId:'ex3_2'
+    }
+  },
+  13: {
+    title:'GRAMÁTICA 13',
+    words:[
+      { id:'w_mision', text:'MISIÓN' }, { id:'w_atraparon', text:'ATRAPARON' }, { id:'w_gru', text:'GRU' }, { id:'w_comicos', text:'CÓMICOS' }, { id:'w_vosotros', text:'VOSOTROS' }
+    ],
+    key:{
+      ex1Cats:{ w_mision:'sust_comun', w_atraparon:'verbo', w_gru:'sust_propio', w_comicos:'adjetivo', w_vosotros:'pron_personal' },
+      verbId:'w_atraparon',
+      verbTime:'pasado',
+      verbForms:[['ATRAPAR','infinitivo'],['ATRAPADO','participio'],['ATRAPANDO','gerundio']],
+      syl:[
+        { word:'CÓMICOS', count:3, parts:['CÓ','MI','COS'], accent:'esdrújula' },
+        { word:'GRU', count:1, parts:['GRU'], accent:'aguda' },
+        { word:'VOSOTROS', count:3, parts:['VO','SO','TROS'], accent:'llana' },
+        { word:'MISIÓN', count:2, parts:['MI','SIÓN'], accent:'aguda' }
+      ],
+      sentence:'LOS MINIONS AYUDARON A GRU EN UNA MISIÓN',
+      ex3Tokens:['LOS','MINIONS','AYUDARON','A','GRU','EN','UNA','MISIÓN'],
+      ex3Words:{ ex3_1:'sujeto', ex3_2:'sujeto', ex3_3:'predicado', ex3_4:'predicado', ex3_5:'predicado', ex3_6:'predicado', ex3_7:'predicado', ex3_8:'predicado' },
+      ex3VerbId:'ex3_3'
+    }
+  },
+  14: {
+    title:'GRAMÁTICA 14',
+    words:[
+      { id:'w_musculos', text:'MÚSCULOS' }, { id:'w_navega', text:'NAVEGA' }, { id:'w_popeye', text:'POPEYE' }, { id:'w_nosotras', text:'NOSOTRAS' }, { id:'w_delgado', text:'DELGADO' }
+    ],
+    key:{
+      ex1Cats:{ w_musculos:'sust_comun', w_navega:'verbo', w_popeye:'sust_propio', w_nosotras:'pron_personal', w_delgado:'adjetivo' },
+      verbId:'w_navega',
+      verbTime:'presente',
+      verbForms:[['NAVEGADO','participio'],['NAVEGANDO','gerundio'],['NAVEGAR','infinitivo']],
+      syl:[
+        { word:'POPEYE', count:3, parts:['PO','PE','YE'], accent:'llana' },
+        { word:'DELGADO', count:3, parts:['DEL','GA','DO'], accent:'llana' },
+        { word:'MÚSCULOS', count:3, parts:['MÚS','CU','LOS'], accent:'esdrújula' },
+        { word:'NAVEGA', count:3, parts:['NA','VE','GA'], accent:'llana' }
+      ],
+      sentence:'POPEYE COME ESPINACAS TODOS LOS DÍAS',
+      ex3Tokens:['POPEYE','COME','ESPINACAS','TODOS','LOS','DÍAS'],
+      ex3Words:{ ex3_1:'sujeto', ex3_2:'predicado', ex3_3:'predicado', ex3_4:'predicado', ex3_5:'predicado', ex3_6:'predicado' },
+      ex3VerbId:'ex3_2'
+    }
+  },
+  15: {
+    title:'GRAMÁTICA 15',
+    words:[
+      { id:'w_vaiana', text:'VAIANA' }, { id:'w_oceano', text:'OCÉANO' }, { id:'w_magico', text:'MÁGICO' }, { id:'w_ella', text:'ELLA' }, { id:'w_encontro', text:'ENCONTRÓ' }
+    ],
+    key:{
+      ex1Cats:{ w_vaiana:'sust_propio', w_oceano:'sust_comun', w_magico:'adjetivo', w_ella:'pron_personal', w_encontro:'verbo' },
+      verbId:'w_encontro',
+      verbTime:'pasado',
+      verbForms:[['ENCONTRANDO','gerundio'],['ENCONTRADO','participio'],['ENCONTRAR','infinitivo']],
+      syl:[
+        { word:'VAIANA', count:3, parts:['VAI','A','NA'], accent:'llana' },
+        { word:'OCÉANO', count:4, parts:['O','CÉ','A','NO'], accent:'esdrújula' },
+        { word:'MÁGICO', count:3, parts:['MÁ','GI','CO'], accent:'esdrújula' },
+        { word:'ENCONTRÓ', count:3, parts:['EN','CON','TRÓ'], accent:'aguda' }
+      ],
+      sentence:'VAIANA ENCONTRÓ UN DIAMANTE MÁGICO EN EL OCÉANO',
+      ex3Tokens:['VAIANA','ENCONTRÓ','UN','DIAMANTE','MÁGICO','EN','EL','OCÉANO'],
+      ex3Words:{ ex3_1:'sujeto', ex3_2:'predicado', ex3_3:'predicado', ex3_4:'predicado', ex3_5:'predicado', ex3_6:'predicado', ex3_7:'predicado', ex3_8:'predicado' },
+      ex3VerbId:'ex3_2'
+    }
+  }
+};
+
+let currentPage = 11, activeCat = null, ex3Active = 'sujeto';
+let state = { cats:{}, ex3:{}, ex3VerbMarks:{} };
+
+function msg(t){ $('msg').textContent = t || ''; }
+function resetState(){ state = { cats:{}, ex3:{}, ex3VerbMarks:{} }; $('scoreBox').textContent='Puntuación: —'; msg(''); }
+
+function setActiveCat(cat){
+  activeCat = cat;
+  document.querySelectorAll('#palette .palBtn').forEach(b=>b.classList.toggle('active', b.dataset.cat===cat));
+}
+function setEx3Active(cat){
+  ex3Active = cat;
+  document.querySelectorAll('#ex3Palette .palBtn').forEach(b=>b.classList.toggle('active', b.dataset.ex3===cat));
+}
+
+function renderWords(){
+  const cfg=PAGES[currentPage]; const box=$('wordsBox'); box.innerHTML='';
+  cfg.words.forEach(w=>{
+    const el=document.createElement('div'); el.className='w'; el.id=w.id; el.innerHTML=w.text+' <small></small>';
+    el.onclick=()=>{ if(!activeCat){ msg('Primero elige una categoría.'); return; } state.cats[w.id]=activeCat; updateWordUI(); };
+    box.appendChild(el);
+  });
+  updateWordUI();
+}
+function updateWordUI(){
+  const cfg=PAGES[currentPage];
+  cfg.words.forEach(w=>{
+    const el=$(w.id), sm=el.querySelector('small'), cat=state.cats[w.id];
+    el.classList.remove('markGood','markBad');
+    if(!cat){ el.style.background='#fff'; el.style.color='inherit'; el.style.borderColor='var(--line)'; sm.textContent=''; return; }
+    const dark = ['sust_comun','pron_personal','adjetivo'].includes(cat);
+    el.style.background=CAT_COLOR[cat]; el.style.color=dark?'#111827':'#fff'; el.style.borderColor='rgba(0,0,0,.12)';
+    sm.textContent=CAT_LABEL[cat]; sm.style.color=dark?'rgba(0,0,0,.65)':'rgba(255,255,255,.85)';
+  });
+}
+
+function renderVerbBox(){
+  const cfg=PAGES[currentPage], k=cfg.key;
+  $('mainVerbText').textContent = cfg.words.find(w=>w.id===k.verbId).text;
+  $('verbTime').value='';
+  [['vf1','vfsel1'],['vf2','vfsel2'],['vf3','vfsel3']].forEach((pair,i)=>{
+    $(pair[0]).textContent = k.verbForms[i][0];
+    $(pair[1]).value='';
+    $(pair[1]).classList.remove('markGood','markBad');
+  });
+}
+
+function renderExercise2(){
+  const cfg=PAGES[currentPage];
+  $('practiceWords').innerHTML=''; $('syllablesBox').innerHTML=''; $('accentBox').innerHTML='';
+  cfg.key.syl.forEach((item, idx)=>{
+    const p = document.createElement('div');
+    p.className='sentence';
+    p.textContent=item.word;
+    $('practiceWords').appendChild(p);
+
+    const wrap = document.createElement('div');
+    wrap.className='box';
+    wrap.style.borderStyle='dashed';
+
+    const title = document.createElement('div');
+    title.className='syllCardWord';
+    title.textContent = item.word;
+
+    const top = document.createElement('div');
+    top.className='inline2';
+
+    const sel = document.createElement('select');
+    sel.id='k_'+idx;
+    sel.innerHTML='<option value="">Nº de sílabas...</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>';
+
+    const hint = document.createElement('div');
+    hint.className='mini';
+    hint.style.margin='0';
+    hint.style.alignSelf='center';
+    hint.textContent='Escribe las sílabas';
+
+    const holder = document.createElement('div');
+    holder.id='syll_'+idx;
+    holder.className='inline3';
+    holder.style.marginTop='10px';
+
+    sel.onchange=()=>renderSyllableInputs(idx);
+
+    top.appendChild(sel); top.appendChild(hint);
+    wrap.appendChild(title);
+    wrap.appendChild(top);
+    wrap.appendChild(holder);
+    $('syllablesBox').appendChild(wrap);
+
+    const acc=document.createElement('select');
+    acc.id='a_'+idx;
+    acc.innerHTML='<option value="">'+item.word+' · Selecciona...</option><option value="aguda">Aguda</option><option value="llana">Llana</option><option value="esdrújula">Esdrújula</option>';
+    $('accentBox').appendChild(acc);
+  });
+}
+function renderSyllableInputs(idx){
+  const sel=$('k_'+idx), holder=$('syll_'+idx); holder.innerHTML='';
+  const n=parseInt(sel.value||'0',10); if(!n) return;
+  holder.className=''; holder.classList.add(n<=2?'inline2':'inline3');
+  for(let i=1;i<=n;i++){
+    const inp=document.createElement('input');
+    inp.type='text'; inp.id='s_'+idx+'_'+i; inp.placeholder='Sílaba '+i;
+    holder.appendChild(inp);
+  }
+}
+
+function renderEx3(){
+  const cfg=PAGES[currentPage]; $('sentenceText').textContent=cfg.key.sentence; const box=$('ex3Box'); box.innerHTML='';
+  cfg.key.ex3Tokens.forEach((t,i)=>{
+    const id='ex3_'+(i+1);
+    const el=document.createElement('div');
+    el.className='w'; el.id=id; el.innerHTML=t+' <small></small>';
+    el.onclick=()=>paintEx3(id);
+    box.appendChild(el);
+  });
+  updateEx3UI();
+}
+function paintEx3(wordId){
+  if(ex3Active==='verbo'){ state.ex3VerbMarks[wordId]=!state.ex3VerbMarks[wordId]; }
+  else { state.ex3[wordId]=state.ex3[wordId]===ex3Active?'':ex3Active; }
+  updateEx3UI();
+}
+function updateEx3UI(){
+  const cfg=PAGES[currentPage];
+  cfg.key.ex3Tokens.forEach((_,i)=>{
+    const id='ex3_'+(i+1), el=$(id), sm=el.querySelector('small'), role=state.ex3[id], isVerb=!!state.ex3VerbMarks[id];
+    el.classList.remove('markGood','markBad');
+    el.style.background='#fff'; el.style.color='inherit'; el.style.borderColor='var(--line)'; el.style.borderWidth='2px'; sm.textContent='';
+    if(role==='sujeto'){ el.style.background=EX3_COLOR.sujeto; el.style.color='#111827'; sm.textContent='SUJETO'; }
+    if(role==='predicado'){ el.style.background=EX3_COLOR.predicado; el.style.color='#111827'; sm.textContent='PREDICADO'; }
+    if(isVerb){ el.style.borderColor=EX3_COLOR.verbo; el.style.borderWidth='4px'; sm.textContent=(sm.textContent?sm.textContent+' · ':'')+'VERBO'; }
+  });
+}
+
+function checkSyllables(idx, item){
+  const sel=$('k_'+idx);
+  const countOk=parseInt(sel.value||'0',10)===item.count;
+  setMark(sel, countOk);
+
+  let partsOk=true;
+  const expected=(item.parts||[]).map(strip);
+  for(let i=1;i<=item.count;i++){
+    const inp=$('s_'+idx+'_'+i);
+    const exp=expected[i-1]||'';
+    const got=strip(inp ? inp.value : '');
+    const ok=!!inp && got===exp;
+    if(inp) setMark(inp, ok);
+    partsOk = partsOk && ok;
+  }
+
+  const acc=$('a_'+idx);
+  const accOk=strip(acc.value)===strip(item.accent);
+  setMark(acc, accOk);
+
+  return {countOk, partsOk, accOk};
+}
+
+function checkAll(){
+  const cfg=PAGES[currentPage];
+  let total=0, good=0;
+
+  cfg.words.forEach(w=>{
+    const el=$(w.id);
+    const ok=state.cats[w.id]===cfg.key.ex1Cats[w.id];
+    setMark(el, ok); total++; if(ok) good++;
+  });
+
+  const timeOk = strip($('verbTime').value)===cfg.key.verbTime;
+  setMark($('verbTime'), timeOk); total++; if(timeOk) good++;
+
+  cfg.key.verbForms.forEach((pair, i)=>{
+    const sel=$('vfsel'+(i+1));
+    const ok=strip(sel.value)===pair[1];
+    setMark(sel, ok); total++; if(ok) good++;
+  });
+
+  cfg.key.syl.forEach((item, idx)=>{
+    const res = checkSyllables(idx, item);
+    total++; if(res.countOk) good++;
+    total += item.count; if(res.partsOk) good += item.count;
+    total++; if(res.accOk) good++;
+  });
+
+  cfg.key.ex3Tokens.forEach((_,i)=>{
+    const id='ex3_'+(i+1), el=$(id);
+    const roleOk=(state.ex3[id]||'')===cfg.key.ex3Words[id];
+    const verbOk = (!!state.ex3VerbMarks[id]) === (id===cfg.key.ex3VerbId);
+    const ok=roleOk && verbOk;
+    setMark(el, ok); total++; if(ok) good++;
+  });
+
+  $('scoreBox').textContent = 'Puntuación: '+good+' / '+total;
+  msg(good===total?'¡Perfecto!':'Revisa lo marcado en rojo.');
+  return {good,total};
+}
+
+function showSolutions(){
+  const cfg=PAGES[currentPage];
+  state.cats = {...cfg.key.ex1Cats};
+  $('verbTime').value = cfg.key.verbTime;
+  cfg.key.verbForms.forEach((pair, i)=> $('vfsel'+(i+1)).value = pair[1]);
+  cfg.key.syl.forEach((item, idx)=>{
+    $('k_'+idx).value=String(item.count);
+    renderSyllableInputs(idx);
+    (item.parts||[]).forEach((part, i)=>{
+      const inp = $('s_'+idx+'_'+(i+1));
+      if(inp) inp.value = part;
+    });
+    $('a_'+idx).value=item.accent;
+  });
+  state.ex3 = {...cfg.key.ex3Words};
+  state.ex3VerbMarks = { [cfg.key.ex3VerbId]: true };
+  updateWordUI(); updateEx3UI(); checkAll(); msg('Soluciones mostradas.');
+}
+
+function setPage(n){
+  currentPage=n; resetState();
+  $('pageTitle').textContent=PAGES[n].title;
+  document.title=PAGES[n].title+' · Gota Educativa';
+  renderWords(); renderVerbBox(); renderExercise2(); renderEx3();
+  setActiveCat(null); setEx3Active('sujeto');
+}
+
+function downloadPDF(){
+  checkAll();
+  const cfg=PAGES[currentPage];
+  let html = `
+    <!doctype html><html lang="es"><head><meta charset="utf-8">
+    <title>${cfg.title} - Respuestas</title>
+    <style>
+      body{font-family:Arial,Helvetica,sans-serif;padding:28px;color:#111}
+      h1{font-size:24px;margin:0 0 12px;color:#166534}
+      h2{font-size:17px;margin:20px 0 8px;color:#166534}
+      .meta{margin-bottom:14px}
+      .ok{color:#15803d;font-weight:700}
+      .bad{color:#dc2626;font-weight:700}
+      .item{margin:6px 0}
+      .box{border:1px solid #ddd;border-radius:10px;padding:12px;margin:12px 0}
+    </style></head><body>
+    <h1>${cfg.title}</h1>
+    <div class="meta"><b>Nombre:</b> ${$('studentName').value || '—'} &nbsp; <b>Fecha:</b> ${$('studentDate').value || '—'} &nbsp; <b>Nº de lista:</b> ${$('studentList').value || '—'}</div>
+    <div class="meta"><b>${$('scoreBox').textContent}</b></div>
+    <h2>1. Clasificación de palabras</h2><div class="box">
+  `;
+  cfg.words.forEach(w=>{
+    const user = state.cats[w.id] || '—';
+    const correct = cfg.key.ex1Cats[w.id];
+    const ok = user === correct;
+    html += `<div class="item"><b>${w.text}</b>: alumno = ${user} / correcta = ${correct} <span class="${ok?'ok':'bad'}">${ok?'✔ Correcta':'✘ Incorrecta'}</span></div>`;
+  });
+
+  const timeUser = $('verbTime').value || '—';
+  const timeOk = strip(timeUser)===cfg.key.verbTime;
+  html += `</div><h2>2. Verbo</h2><div class="box"><div class="item"><b>Tiempo verbal</b>: alumno = ${timeUser} / correcta = ${cfg.key.verbTime} <span class="${timeOk?'ok':'bad'}">${timeOk?'✔ Correcta':'✘ Incorrecta'}</span></div>`;
+  cfg.key.verbForms.forEach((pair,i)=>{
+    const label = $('vf'+(i+1)).textContent;
+    const user = $('vfsel'+(i+1)).value || '—';
+    const ok = strip(user)===pair[1];
+    html += `<div class="item"><b>${label}</b>: alumno = ${user} / correcta = ${pair[1]} <span class="${ok?'ok':'bad'}">${ok?'✔ Correcta':'✘ Incorrecta'}</span></div>`;
+  });
+
+  html += `</div><h2>3. Sílabas y acentuación</h2><div class="box">`;
+  cfg.key.syl.forEach((item,idx)=>{
+    const userCount = $('k_'+idx).value || '—';
+    const countOk = parseInt($('k_'+idx).value||'0',10)===item.count;
+    const userParts = [];
+    for(let i=1;i<=item.count;i++){
+      const inp = $('s_'+idx+'_'+i);
+      userParts.push(inp && inp.value ? inp.value : '—');
+    }
+    const partsOk = userParts.map(strip).join('|') === (item.parts||[]).map(strip).join('|');
+    const userAcc = $('a_'+idx).value || '—';
+    const accOk = strip(userAcc)===strip(item.accent);
+    html += `<div class="item"><b>${item.word}</b>: nº sílabas alumno = ${userCount} / correcta = ${item.count} <span class="${countOk?'ok':'bad'}">${countOk?'✔ Correcta':'✘ Incorrecta'}</span><br>Separación alumno = ${userParts.join('-')} / correcta = ${(item.parts||[]).join('-')} <span class="${partsOk?'ok':'bad'}">${partsOk?'✔ Correcta':'✘ Incorrecta'}</span><br>Acentuación alumno = ${userAcc} / correcta = ${item.accent} <span class="${accOk?'ok':'bad'}">${accOk?'✔ Correcta':'✘ Incorrecta'}</span></div>`;
+  });
+
+  html += `</div><h2>4. Análisis de oración</h2><div class="box">`;
+  cfg.key.ex3Tokens.forEach((tok,i)=>{
+    const id='ex3_'+(i+1);
+    const userRole = state.ex3[id] || '—';
+    const userVerb = !!state.ex3VerbMarks[id];
+    const correctRole = cfg.key.ex3Words[id];
+    const correctVerb = id===cfg.key.ex3VerbId;
+    const ok = (userRole===correctRole) && (userVerb===correctVerb);
+    html += `<div class="item"><b>${tok}</b>: alumno = ${userRole}${userVerb?' + verbo':''} / correcta = ${correctRole}${correctVerb?' + verbo':''} <span class="${ok?'ok':'bad'}">${ok?'✔ Correcta':'✘ Incorrecta'}</span></div>`;
+  });
+
+  html += `</div></body></html>`;
+  const win = window.open('', '_blank');
+  if(!win){ alert('El navegador bloqueó la ventana emergente para imprimir el PDF.'); return; }
+  win.document.open();
+  win.document.write(html);
+  win.document.close();
+  win.focus();
+  setTimeout(()=>win.print(), 250);
+}
+
+$('btnCheck').onclick=checkAll;
+$('btnShow').onclick=showSolutions;
+$('btnReset').onclick=()=>setPage(currentPage);
+$('btnPdf').onclick=downloadPDF;
+$('pageSelector').onchange = e => setPage(parseInt(e.target.value,10));
+document.querySelectorAll('#palette .palBtn').forEach(b=>b.onclick=()=>{ setActiveCat(b.dataset.cat); msg(''); });
+document.querySelectorAll('#ex3Palette .palBtn').forEach(b=>b.onclick=()=>setEx3Active(b.dataset.ex3));
+
+setPage(11);
+</script>
+</body>
+</html>
